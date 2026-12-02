@@ -2,6 +2,10 @@
   "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
     {
+      "source": "/invite/:code",
+      "destination": "/shared-profile.html?code=:code"
+    },
+    {
       "source": "/venue-link",
       "destination": "/shared-venue.html"
     },

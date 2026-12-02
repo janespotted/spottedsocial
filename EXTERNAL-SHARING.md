@@ -1,0 +1,9 @@
+# Branded external sharing
+
+Public profiles and venue links use https://go.joinspottedapp.com, a CNAME on the existing Netlify-managed domain pointing to the same Vercel production project. The marketing apex/www site and protected Launch HQ preview are unchanged. Existing spottedsocial.vercel.app links still resolve and have the same native handling.
+
+`/invite/:code` rewrites to a small static shared-profile page. It calls only the existing public `validate_invite_code` RPC, displays the permitted public profile fields, and provides an explicit `spotted://invite/CODE` handoff and the live App Store listing. It does not grant admission, auto-create friendships, or redirect installed users to TestFlight. New users check/request an invite in the app; after installation they return to the original link or use the visible code. No deferred-install attribution is claimed.
+
+The paired native 1.0.4 (128) change adds associated domains for both hosts, accepts only these exact HTTPS hosts, and keeps the pending profile/venue through the existing authentication/onboarding gate. The website AASA remains WAG8BQTW69.com.janereynolds.spotted. Validate the signed archive entitlement and both unauthenticated HTTPS AASA responses before upload. Automatic link-opening must still be checked on a physical iPhone after the new build is installed; browser preferences can keep same-domain Safari links on the web, so Open in Spotted is always available.
+
+Checks: `node --test tests/*.test.mjs`, `npm run build`, mobile production typecheck and tests, responsive screenshots at 320/390px, valid/invalid/retry/copy behavior, and live legacy/branded URL verification. Shared venue previews retain the venue ID and optional referrer, use the App Store fallback, and expose no attendance or private guest lists.
