@@ -1,6 +1,6 @@
 # Branded external sharing
 
-Public profiles and venue links use https://go.joinspottedapp.com, a CNAME on the existing Netlify-managed domain pointing to the same Vercel production project. The marketing apex/www site and protected Launch HQ preview are unchanged. Existing spottedsocial.vercel.app links still resolve and have the same native handling.
+Public profiles and venue links use https://go.joinspottedapp.com, a CNAME on the existing Netlify-managed domain pointing to the same Vercel production project. The marketing apex/www site and protected Launch HQ preview are unchanged. Existing spottedsocial.vercel.app sharing paths redirect to the corresponding go.joinspottedapp.com path; query parameters are retained. AASA, auth callbacks, the main site and Launch HQ are excluded from those redirects. Both hosts retain native handling.
 
 `/invite/:code` rewrites to a small static shared-profile page. It calls only the existing public `validate_invite_code` RPC, displays the permitted public profile fields, and provides an explicit `spotted://invite/CODE` handoff and the live App Store listing. It does not grant admission, auto-create friendships, or redirect installed users to TestFlight. New users check/request an invite in the app; after installation they return to the original link or use the visible code. No deferred-install attribution is claimed.
 
@@ -9,3 +9,5 @@ The paired native 1.0.4 (128) change adds associated domains for both hosts, acc
 Checks: `node --test tests/*.test.mjs`, `npm run build`, mobile production typecheck and tests, responsive screenshots at 320/390px, valid/invalid/retry/copy behavior, and live legacy/branded URL verification. Shared venue previews retain the venue ID and optional referrer, use the App Store fallback, and expose no attendance or private guest lists.
 
 Post shares now use a generic branded `/post/:id` landing page. No post content or identity is fetched publicly. The native post route re-fetches through existing permission checks and nightly expiry; pending post pointers are bound to the first signed-in account, held through onboarding, and suppressed in Demo. Contact invite texts also share the branded profile link, opening the SMS composer without sending automatically.
+
+Public sharing pages use byte-for-byte copies of the native app icon and favicon under versioned `/brand/` paths for previews, browser icons and page headers. Versioned image URLs avoid reusing the old web artwork URL; already-sent message previews may remain cached by their messaging app.

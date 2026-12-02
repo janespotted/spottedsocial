@@ -32,5 +32,95 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/invite/:code",
+      "has": [
+        {
+          "type": "host",
+          "value": "spottedsocial.vercel.app"
+        }
+      ],
+      "destination": "https://go.joinspottedapp.com/invite/:code",
+      "permanent": true
+    },
+    {
+      "source": "/post/:id",
+      "has": [
+        {
+          "type": "host",
+          "value": "spottedsocial.vercel.app"
+        }
+      ],
+      "destination": "https://go.joinspottedapp.com/post/:id",
+      "permanent": true
+    },
+    {
+      "source": "/venue-link",
+      "has": [
+        {
+          "type": "host",
+          "value": "spottedsocial.vercel.app"
+        }
+      ],
+      "destination": "https://go.joinspottedapp.com/venue-link",
+      "permanent": true
+    },
+    {
+      "source": "/join",
+      "has": [
+        {
+          "type": "host",
+          "value": "spottedsocial.vercel.app"
+        }
+      ],
+      "destination": "https://go.joinspottedapp.com/join",
+      "permanent": true
+    },
+    {
+      "source": "/join.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "spottedsocial.vercel.app"
+        }
+      ],
+      "destination": "https://go.joinspottedapp.com/join.html",
+      "permanent": true
+    },
+    {
+      "source": "/shared-profile.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "spottedsocial.vercel.app"
+        }
+      ],
+      "destination": "https://go.joinspottedapp.com/shared-profile.html",
+      "permanent": true
+    },
+    {
+      "source": "/shared-venue.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "spottedsocial.vercel.app"
+        }
+      ],
+      "destination": "https://go.joinspottedapp.com/shared-venue.html",
+      "permanent": true
+    },
+    {
+      "source": "/shared-post.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "spottedsocial.vercel.app"
+        }
+      ],
+      "destination": "https://go.joinspottedapp.com/shared-post.html",
+      "permanent": true
+    }
   ]
 }
