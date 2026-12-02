@@ -1,4 +1,3 @@
-import './entry.js';
 const endpoint = 'https://rwavbyvdytdegntdryll.supabase.co/rest/v1/rpc/get_shared_venue_preview';
 const publishableKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3YXZieXZkeXRkZWdudGRyeWxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2MjQ5NzksImV4cCI6MjA5MTIwMDk3OX0.5JNlNJ8HkEGvrfhDdsHzOWBSbUZm8V1hbfaY9Clpz94";
 export function sharedVenueId(search) {
@@ -35,6 +34,7 @@ if (typeof document !== 'undefined') {
       const city = {nyc:'New York',la:'Los Angeles'}[venue.city] ?? venue.city;
       detail.textContent=[venue.neighborhood,city].filter(x=>typeof x==='string' && x).join(' · ');
       open.href=sharedVenueAppLink(location.search);open.hidden=false;
+      document.querySelector('meta[name="apple-itunes-app"]').content='app-id=6760576197, app-argument='+open.href;
     } catch {detail.textContent='Couldn’t load this spot. Check your connection and try again.';retry.hidden=false;}
     finally {clearTimeout(timeout);loading=false;}
   }

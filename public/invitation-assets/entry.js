@@ -16,7 +16,7 @@ export async function getInstallation(transport = fetch, signal) {
   if (!response.ok) throw new Error('Download unavailable');
   return installationLink((await response.json())?.installUrl);
 }
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && document.getElementById('download-status')) {
   const status = document.getElementById('download-status');
   const download = document.getElementById('download');
   const retry = document.getElementById('retry');
