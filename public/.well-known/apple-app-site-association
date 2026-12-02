@@ -9,7 +9,8 @@
           "/auth/*",
           "/join",
           "/join.html",
-          "/venue-link"
+          "/venue-link",
+          "/post/*"
         ]
       }
     ]
