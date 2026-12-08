@@ -1,1 +1,1 @@
-{"name":"Spotted approvals","short_name":"Approve","start_url":"/approve","scope":"/approve","display":"standalone","background_color":"#110a24","theme_color":"#110a24","icons":[{"src":"/brand/spotted-app-icon-v1.png","sizes":"1024x1024","type":"image/png"}]}
+{"name":"Spotted approvals","short_name":"Approve","start_url":"/approve","scope":"/approve","display":"browser","background_color":"#110a24","theme_color":"#110a24","icons":[{"src":"/brand/spotted-app-icon-v1.png","sizes":"1024x1024","type":"image/png"}]}

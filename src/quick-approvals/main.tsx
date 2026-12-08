@@ -13,7 +13,7 @@ async function rpc<T>(action: string, data: Record<string, unknown> = {}): Promi
 }
 function App() {
   const [session,setSession] = useState<Session|null>(null), [authReady,setAuthReady] = useState(false);
-  const [loginMode,setLoginMode] = useState<'sms'|'email'>('sms'), [login,setLogin] = useState(''), [code,setCode] = useState(''), [codeSent,setCodeSent] = useState(false);
+  const [loginMode,setLoginMode] = useState<'sms'|'email'>('email'), [login,setLogin] = useState(''), [code,setCode] = useState(''), [codeSent,setCodeSent] = useState(false);
   const [authBusy,setAuthBusy] = useState(false), [authError,setAuthError] = useState('');
   const [allowed,setAllowed] = useState(false), [denied,setDenied] = useState(false), [page,setPage] = useState<PendingPage>({rows:[],total:0});
   const [search,setSearch] = useState(''), [limit,setLimit] = useState(25), [loading,setLoading] = useState(false);
@@ -54,12 +54,12 @@ function App() {
   useEffect(() => {if(!session?.user.id)return; const timer=setTimeout(()=>void refresh(),200);return()=>clearTimeout(timer)},[session?.user.id,refresh]);
   useEffect(() => {const onFocus=()=>void refresh();window.addEventListener('focus',onFocus);return()=>window.removeEventListener('focus',onFocus)},[refresh]);
   async function signIn(event: FormEvent) {
-    event.preventDefault();if(authLock.current)return;authLock.current=true;setAuthBusy(true);setAuthError('');
+    event.preventDefault();if(authLock.current || (codeSent && loginMode==='email'))return;authLock.current=true;setAuthBusy(true);setAuthError('');
     try {
       const destination=loginMode==='sms'?normalizePhone(login):login.trim();
       if(!destination)throw new Error('Enter your phone number, including the country code outside the US.');
       const result=codeSent ? await supabase.auth.verifyOtp(loginMode==='sms'?{phone:destination,token:code.trim(),type:'sms'}:{email:destination,token:code.trim(),type:'email'})
-        : await supabase.auth.signInWithOtp(loginMode==='sms'?{phone:destination,options:{shouldCreateUser:false}}:{email:destination,options:{shouldCreateUser:false}});
+        : await supabase.auth.signInWithOtp(loginMode==='sms'?{phone:destination,options:{shouldCreateUser:false}}:{email:destination,options:{shouldCreateUser:false,emailRedirectTo:window.location.origin+'/approve'}});
       if(result.error)throw result.error;
       if(!codeSent)setCodeSent(true);else{setCode('');setCodeSent(false)}
     } catch(e:any) {setAuthError(e.message||'Couldn’t sign in. Try again.')} finally {authLock.current=false;setAuthBusy(false)}
@@ -87,15 +87,15 @@ function App() {
     <header><a className="brand" href="/approve" aria-label="Spotted approvals"><img src="/brand/spotted-app-icon-v1.png" alt=""/><span>Spotted</span></a>{session?<button className="quiet" onClick={()=>void signOut()} disabled={!!busyPhone}>Sign out</button>:null}</header>
     <p className="eyebrow">PRIVATE ACCESS</p><h1>Approve people.</h1><p className="intro">A little less waiting. A few more friends.</p>
     {!authReady?<p role="status">Opening approvals…</p>:!session?<section className="panel">
-      <h2>Sign in to approve</h2><p className="muted">Use your Spotted admin account.</p>
+      <h2>{codeSent&&loginMode==='email'?'Check your email':'Sign in to approve'}</h2><p className="muted">{codeSent&&loginMode==='email'?'Tap the sign-in link we sent to continue.':'Use your Spotted admin account.'}</p>
       <form onSubmit={signIn}>
         <label htmlFor="login">{loginMode==='sms'?'Your phone number':'Your email'}</label>
         <input id="login" type={loginMode==='sms'?'tel':'email'} autoComplete={loginMode==='sms'?'tel':'email'} value={login} onChange={e=>setLogin(e.target.value)} disabled={codeSent||authBusy} placeholder={loginMode==='sms'?'(201) 555-0123':'you@example.com'} required/>
-        {codeSent?<><label htmlFor="code">Verification code</label><input id="code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))} maxLength={8} autoFocus required/></>:null}
+        {codeSent&&loginMode==='sms'?<><label htmlFor="code">Verification code</label><input id="code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))} maxLength={8} autoFocus required/></>:null}
         {authError?<p role="alert" className="error">{authError}</p>:null}
-        <button className="primary" disabled={authBusy||!login.trim()||(codeSent&&!code.trim())}>{authBusy?'One moment…':codeSent?'Sign in':'Send code'}</button>
+        {!(codeSent&&loginMode==='email')?<button className="primary" disabled={authBusy||!login.trim()||(codeSent&&!code.trim())}>{authBusy?'One moment…':codeSent?'Sign in':loginMode==='email'?'Send sign-in link':'Send code'}</button>:null}
       </form>
-      <button className="text-button" disabled={authBusy} onClick={()=>{if(codeSent){setCodeSent(false);setCode('')}else{setLoginMode(loginMode==='sms'?'email':'sms');setLogin('')}setAuthError('')}}>{codeSent?'Use another number or email':loginMode==='sms'?'Sign in with email':'Sign in with phone'}</button>
+      <button className="text-button" disabled={authBusy} onClick={()=>{if(codeSent){setCodeSent(false);setCode('')}else{setLoginMode(loginMode==='sms'?'email':'sms');setLogin('')}setAuthError('')}}>{codeSent?(loginMode==='sms'?'Use another number':'Use another email'):loginMode==='sms'?'Sign in with email':'Sign in with phone'}</button>
     </section>:denied?<section className="panel"><h2>Admin account required</h2><p className="muted">Sign in with the account you use to manage Spotted access.</p></section>:<>
       {error?<div role="alert" className="error message">{error}</div>:null}
       {notice?<div role="status" className="success message">{notice}</div>:null}

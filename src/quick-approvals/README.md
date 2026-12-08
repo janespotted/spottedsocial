@@ -2,7 +2,7 @@
 
 `/approve` is a standalone mobile webpage for existing Spotted launch administrators. The Vite multi-page entry isolates it from the main app router. Add it to a phone's Home Screen for direct access.
 
-Authentication uses the existing Supabase client. Every `quick_approvals` call checks the server-owned `launch_operators.wave_admin` flag; the UI never grants roles. The private implementation has an empty search path and the public wrapper runs with invoker privileges. Anonymous calls cannot execute either function.
+Authentication uses the existing Supabase client. Email magic-link sign-in is the default for the current admin account; phone OTP is available for admins with verified phone accounts. The exact HTTPS `/approve` return URL must be on the Supabase redirect allowlist. Home Screen shortcuts open in the browser so the email-link session is retained. Every `quick_approvals` call checks the server-owned `launch_operators.wave_admin` flag; the UI never grants roles. The private implementation has an empty search path and the public wrapper runs with invoker privileges. Anonymous calls cannot execute either function.
 
 Approvals create or reuse an open Quick approvals wave, serialize with the existing launch settings lock, preserve nomination attribution, and record an audit event. Retry is idempotent. Revoked invitations remain blocked. No SMS, nomination exemptions, or capture exemptions are added.
 
