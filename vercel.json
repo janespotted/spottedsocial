@@ -2,6 +2,14 @@
   "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
     {
+      "source": "/approve",
+      "destination": "/approve.html"
+    },
+    {
+      "source": "/approve/",
+      "destination": "/approve.html"
+    },
+    {
       "source": "/post/:id",
       "destination": "/shared-post.html?id=:id"
     },
@@ -29,6 +37,23 @@
         {
           "key": "Content-Type",
           "value": "application/json"
+        }
+      ]
+    },
+    {
+      "source": "/approve(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
         }
       ]
     }

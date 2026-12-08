@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.app.json","compilerOptions":{"strict":true},"include":["src/quick-approvals","src/vite-env.d.ts","src/integrations/supabase/client.ts"]}
