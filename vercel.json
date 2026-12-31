@@ -15,6 +15,17 @@
     },
     {
       "source": "/invite/:code",
+      "has": [
+        {
+          "type": "query",
+          "key": "via",
+          "value": "friend"
+        }
+      ],
+      "destination": "/api/friend?code=:code"
+    },
+    {
+      "source": "/invite/:code",
       "destination": "/shared-profile.html?code=:code"
     },
     {
