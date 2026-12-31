@@ -49,3 +49,18 @@ export function mountProfilePage(doc, location, transport = fetch, clipboard = g
   return load();
 }
 if (typeof document !== 'undefined') void mountProfilePage(document, location);
+
+// A preview is readable only with the per-draft capability and its matching
+// profile code. No caller supplies a fetch URL.
+export function validCardKey(value) {
+  return typeof value === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(value);
+}
+export async function readInviteCard(code, key, transport = fetch) {
+  if (!validCardKey(key) || typeof code !== 'string' || !/^[A-HJ-NP-Z2-9]{8}$/.test(code)) return null;
+  const response = await transport(endpoint.replace('/validate_invite_code','/read_friend_card'), {
+    method: 'POST', signal: AbortSignal.timeout(3000),
+    headers: { apikey: publishableKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_code: code, p_card: key }),
+  });
+  return response.ok ? response.json() : null;
+}

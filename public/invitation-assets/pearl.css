@@ -1,0 +1,27 @@
+@font-face {
+  font-family: Montserrat;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./montserrat-latin.woff2") format("woff2");
+}
+:root { color-scheme: dark; --neon: #d4ff00; --ink: #110a24; }
+body { margin: 0; font-family: Montserrat, sans-serif; background: var(--ink); color: white; text-align: center; }
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  margin: auto;
+  max-width: 488px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(28px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
+}
+header { font-size: 19px; font-weight: 300; letter-spacing: 5px; }
+section { margin: 22px auto 40px; width: 100%; }
+img { display: block; width: 100%; max-width: min(400px, 55svh); margin: auto; height: auto; }
+h1 { margin: 16px 0 12px; font-size: clamp(27px, 7.6vw, 34px); letter-spacing: -0.045em; font-weight: 600; overflow-wrap: anywhere; }
+p { max-width: 320px; margin: auto; font-size: 15px; line-height: 1.55; color: #c8bed9; text-wrap: balance; }
+a { display: grid; place-items: center; min-height: 54px; color: #dac2ff; font-size: 15px; font-weight: 500; text-decoration: none; }
+.primary { background: var(--neon); border-radius: 18px; color: var(--ink); font-size: 16px; font-weight: 600; }
+a:focus-visible { outline: solid white 2px; outline-offset: 3px; }
